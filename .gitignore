@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Trained model weights (large — not for version control)
+*.h5
+*.keras
+*.pt
+*.pth
+*.onnx
+
+# Raw flight log files (large binaries)
+*.bin
+*.tlog
+*.log
+*.ulg
+LSTM.zip
+
+# Large raw CSV data files (keep only sample data)
+CSVs/
+LOGS/
+Real_Time_Pixhawk_RAW*.csv
+Pixhawk_Raw_Data*.csv
+Unstructured_*.csv
+UnFiltered_*.csv
+sampling_analysis*.csv
+00000157.csv
+
+# MATLAB files
+*.mat
+*.asv
+
+# Images / screenshots
+*.png
+*.jpg
+*.jpeg
+Screenshot*/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
