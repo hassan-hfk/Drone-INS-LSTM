@@ -52,3 +52,6 @@ desktop.ini
 # IDE
 .vscode/
 .idea/
+
+# README figures
+!docs/figures/*.png
