@@ -91,6 +91,21 @@ TimeUS, AccX, AccY, AccZ, GyrX, GyrY, GyrZ, MagX, MagY, MagZ, Press, Alt
 
 ---
 
+## Pipeline
+
+```mermaid
+flowchart LR
+    PX[Pixhawk 2.4.8<br/>F450 quadcopter] -->|MAVLink live| RAW[Raw IMU, baro,<br/>mag, GPS, EKF3]
+    LOGS[ArduPilot .bin /<br/>PX4 .ulg logs] --> RAW
+    RAW --> PRE[Align + resample<br/>filter + scale]
+    PRE --> SIG[Signal analysis<br/>ADF, FFT, MATLAB]
+    PRE --> WIN[Sliding windows]
+    WIN --> LSTM[LSTM 128 → LSTM 64<br/>→ Dense]
+    LSTM --> OUT[State prediction /<br/>anomaly score]
+```
+
+---
+
 ## Model
 
 The LSTM model takes a sliding window of IMU readings as input and predicts the next state vector. Architecture:
@@ -114,7 +129,22 @@ Trained on ~500k timesteps of real flight data across multiple flights.
 
 ## Results
 
-Training was performed on real Pixhawk flight logs from an F450 quadcopter. Loss curves and prediction plots are included in the notebooks.
+Training was performed on real Pixhawk flight logs from an F450 quadcopter. All figures below are taken from the notebooks in this repo.
+
+<p align="center">
+  <img src="docs/figures/lstm_loss.png" width="48%" alt="Training vs validation loss"/>
+  <img src="docs/figures/lstm_actual_vs_predicted.png" width="48%" alt="Actual vs predicted sensor values"/>
+  <br/><i>Left: training vs validation loss. Right: LSTM prediction (orange) against the real sensor signal (blue).</i>
+</p>
+
+### Signal processing
+
+<p align="center">
+  <img src="docs/figures/signal_filtering.png" width="32%" alt="Noisy vs filtered IMU signal"/>
+  <img src="docs/figures/frequency_spectrum.png" width="32%" alt="Frequency spectrum of the IMU signal"/>
+  <img src="docs/figures/feature_transforms.png" width="32%" alt="Feature distribution before and after transforms"/>
+  <br/><i>Low-pass filtering of raw IMU data, its frequency spectrum, and feature distributions before and after scaling.</i>
+</p>
 
 ---
 
